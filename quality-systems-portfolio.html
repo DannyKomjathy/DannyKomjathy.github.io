@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Quality Systems Portfolio — Danny Komjathy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eceff2; --bg2:#dde2e8; --card:#ffffff; --card2:#e8edf2;
+  --ink:#14181d; --muted:#57616c; --line:#c4ced8; --line2:#8d9dab;
+  --accent:#1b4f9c; --accent2:#143d7a; --accent-soft:#d9e4f2;
+  --amber:#9c6a10; --amber-soft:#f6e7bd; --red:#a81e13; --red-soft:#f8e3df;
+  --green:#1e5e38; --green-soft:#dcede2;
+  --shadow:none;
+  --radius:2px;
+  --sans:"Libre Franklin",system-ui,sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1216; --bg2:#131a21; --card:#19222c; --card2:#202b38;
+    --ink:#e9eef3; --muted:#9dabb9; --line:#2d3b4a; --line2:#43576c;
+    --accent:#72a7e6; --accent2:#a9c9f2; --accent-soft:#1d3350;
+    --amber:#e3ac3f; --amber-soft:#38300f; --red:#f08778; --red-soft:#3d201b;
+    --green:#71c48d; --green-soft:#193425;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--serif);font-size:17px;background-color:var(--bg);background-image:linear-gradient(color-mix(in srgb, var(--line) 38%, transparent) 1px, transparent 1px),linear-gradient(90deg, color-mix(in srgb, var(--line) 38%, transparent) 1px, transparent 1px);background-size:34px 34px;color:var(--ink);line-height:1.62;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--accent2)}
+.mono{font-family:var(--sans)}
+h1,h2,h3,h4,h5,.brand,.nav a,.cta,.eyebrow,.verdict,.num,.q,.chip,.viz-tag,.bar-label,.legend,.side h5,.spec-card h3,.tool .mono{font-family:var(--sans)}
+svg text{font-family:var(--sans)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--card) 92%, transparent);backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.brand{font-weight:700;font-size:15px}
+.brand span{color:var(--muted);font-weight:500}
+.nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.nav a{font-size:13.5px;font-weight:600;text-decoration:none;color:var(--ink);padding:8px 10px;border-radius:2px;min-height:36px;display:inline-flex;align-items:center}
+.nav a:hover{background:var(--card2)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg)!important;padding:9px 14px!important}
+.btn svg{flex:none}
+/* hero */
+.hero{padding:38px 0 22px}
+.eyebrow{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.12;letter-spacing:-.015em;font-weight:700;margin:12px 0 14px;max-width:720px}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:19px;line-height:1.55;color:var(--muted);max-width:720px;margin:0}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start;margin-top:26px}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.spec-card{background:var(--card);border:2px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.spec-card h3{margin:0 0 4px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.spec-card p{margin:0;color:var(--muted);font-size:15px}
+.spec-visual{display:flex;justify-content:center;padding:18px 0 8px}
+.spec-rows{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.spec-rows div{background:var(--card2);border:1px solid var(--line2);border-radius:2px;padding:10px 12px;text-align:center}
+.spec-rows b{display:block;font-family:var(--sans);font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.spec-rows span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:10px 16px;border-radius:2px;font-weight:600;text-decoration:none;font-size:14.5px}
+.cta-primary{background:var(--accent);color:#fff}
+.cta-secondary{background:var(--card);color:var(--ink);border:1px solid var(--line2)}
+.note{font-size:15px;color:var(--muted);margin-top:16px;border-top:1px solid var(--line2);padding-top:10px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 8px}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--card);border:1px solid var(--line2);border-radius:2px;padding:16px}
+.stat b{font-family:var(--sans);font-weight:700;font-size:24px;display:block;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--muted)}
+/* sections */
+section{padding:30px 0}
+.sec-head{max-width:760px;margin-bottom:20px;border-top:3px solid var(--ink);padding-top:16px}
+.sec-head h2{font-size:clamp(23px,3vw,29px);letter-spacing:-.01em;line-height:1.15;margin:6px 0 8px;font-weight:700}
+.sec-head p{color:var(--muted);margin:0}
+/* DMAIC */
+.dmaic{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:860px){.dmaic{grid-template-columns:1fr}}
+.dmaic div{background:var(--card);border:1px solid var(--line2);border-radius:2px;padding:16px;position:relative}
+.dmaic b{font-family:var(--sans);color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.06em}
+.dmaic h4{margin:6px 0 4px;font-size:15.5px}
+.dmaic p{margin:0;font-size:15px;color:var(--muted)}
+/* chapters */
+.chapters{display:flex;flex-direction:column;gap:18px}
+.chapter{background:var(--card);border:1px solid var(--line2);border-radius:2px;box-shadow:var(--shadow);overflow:hidden}
+.chapter-in{display:grid;grid-template-columns:72px 1fr 300px;gap:0}
+@media(max-width:860px){.chapter-in{grid-template-columns:1fr}}
+.num{font-family:var(--sans);font-weight:700;font-size:20px;color:var(--ink);background:var(--card2);border-right:1px solid var(--line);display:flex;align-items:flex-start;justify-content:center;padding:22px 0}
+@media(max-width:860px){.num{justify-content:flex-start;padding:14px 20px;border-right:none;border-bottom:1px solid var(--line)}}
+.main{padding:22px 22px 22px 20px}
+.main h3{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.q{font-size:15.5px;font-weight:600;color:var(--ink);margin:6px 0 10px}
+.main p{margin:0 0 10px;color:var(--muted);font-size:16.5px}
+.main p strong{color:var(--ink)}
+.verdict{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border:1px solid currentColor;border-radius:1px;margin-bottom:10px}
+.v-warn{background:var(--amber-soft);color:var(--amber)}
+.v-bad{background:var(--red-soft);color:var(--red)}
+.v-good{background:var(--green-soft);color:var(--green)}
+.v-info{background:var(--accent-soft);color:var(--accent2)}
+.side{border-left:1px solid var(--line);background:var(--card2);padding:22px}
+@media(max-width:860px){.side{border-left:none;border-top:1px solid var(--line)}}
+.side h5{margin:0 0 12px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.metric{margin-bottom:12px}
+.metric b{font-family:var(--sans);font-weight:700;font-size:17px;display:block;line-height:1.25;font-variant-numeric:tabular-nums}
+.metric span{font-size:14px;color:var(--muted)}
+.side a.repo-link{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14.5px;text-decoration:none;margin-top:6px;min-height:36px;font-family:var(--sans)}
+.bar{height:8px;background:var(--line);border-radius:1px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:1px}
+.bar.amber i{background:var(--amber)} .bar.red i{background:var(--red)}
+.bar-label{font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;font-family:var(--sans)}
+/* chart card */
+.chart-card{background:var(--card);border:1px solid var(--line2);border-radius:2px;padding:22px;box-shadow:var(--shadow)}
+.chart-card h3{margin:0 0 4px;font-size:19px;font-weight:700}
+.chart-card p{color:var(--muted);margin:0 0 14px;font-size:16px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);font-family:var(--sans);margin-top:10px}
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.tools{grid-template-columns:1fr}}
+.tool{background:var(--card);border:1px solid var(--line2);border-radius:2px;padding:18px}
+.tool h4{margin:0 0 6px}
+.tool p{margin:0;color:var(--muted);font-size:15.5px}
+.tool .mono{font-size:11.5px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+/* about */
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line2);border-radius:2px;padding:22px}
+.panel h3{margin:0 0 10px;font-size:19px;font-weight:700}
+.panel p{color:var(--muted);margin:0 0 10px;font-size:16px}
+.panel p strong{color:var(--ink)}
+.cred{list-style:none;margin:0;padding:0}
+.cred li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+.cred li:last-child{border-bottom:none}
+.cred b{font-size:14px;font-family:var(--sans);font-weight:600;min-width:0;overflow-wrap:anywhere}
+.cred span{font-size:14.5px;color:var(--muted);text-align:right;flex:1 1 45%;min-width:0;overflow-wrap:anywhere}
+@media(max-width:560px){.cred li{flex-direction:column;gap:2px}.cred span{text-align:left;flex:none}}
+footer a{overflow-wrap:anywhere}
+.chip{overflow-wrap:anywhere;max-width:100%}
+.metric b,.stat b{overflow-wrap:anywhere}
+svg{max-width:100%;height:auto}
+.main,.side,.panel,.tool,.dmaic div,.stat{min-width:0}
+footer{border-top:2px solid var(--ink);padding:28px 0 40px;margin-top:10px}
+footer p{color:var(--muted);font-size:14px;max-width:720px}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{font-family:var(--sans);font-size:12px;font-weight:500;padding:5px 9px;border:1px solid var(--line2);border-radius:1px;background:var(--card)}
+/* views (tabs) */
+[hidden]{display:none!important}
+.nav a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.viz-objective{font-size:16px;color:var(--ink);margin:8px 0 14px;line-height:1.55}
+.viz-objective b{font-family:var(--sans);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-right:6px}
+/* visuals gallery */
+.viz-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:860px){.viz-grid{grid-template-columns:1fr}}
+.viz-card{background:transparent;border:none;border-radius:0;box-shadow:none;padding:8px 0;min-width:0}
+.viz-card.wide{grid-column:1/-1}
+.viz-tag{font-family:var(--sans);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.viz-card h3{margin:6px 0 4px;font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.viz-card p{color:var(--muted);font-size:15.5px;margin:0 0 12px}
+.viz-card .cap{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+.viz-card a{font-weight:600;font-size:14.5px;text-decoration:none;font-family:var(--sans)}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <div class="brand">Danny Komjathy <span>· Quality Systems</span></div>
+  <nav class="nav" aria-label="Portfolio">
+    <a href="#story" data-view-link="main">The Story</a>
+    <a href="#projects" data-view-link="main">Projects</a>
+    <a href="#visuals" data-view-link="visuals">Visuals</a>
+    <a href="#about" data-view-link="main">About</a>
+    <a class="btn" href="https://github.com/DannyKomjathy" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> GitHub</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div id="view-main">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="eyebrow">Quality Systems Engineering · Portfolio</div>
+    <h1>Eight quality-system studies of one 50.000&nbsp;mm bore.</h1>
+    <p class="lede">One connected case study in eight parts: the same bore, 50.000&nbsp;mm, spec 49.950–50.050&nbsp;mm, from the first gauge check to auditing the system itself. MSA, SPC, PFMEA, 8D, DOE, CAPA, MES pipeline, and ISO 9001 audit — all data simulated and labelled as such.</p>
+
+    <div class="hero-grid">
+      <div>
+        <div class="cta-row">
+          <a class="cta cta-primary" href="https://github.com/DannyKomjathy/quality-systems-gage-rr-msa" target="_blank" rel="noopener">View the full repository →</a>
+          <a class="cta cta-secondary" href="#projects" data-view-link="main">Read the eight projects</a>
+          <a class="cta cta-secondary" href="#visuals" data-view-link="visuals">See the visuals</a>
+        </div>
+        <p class="note"><strong>Honest scope:</strong> Every dataset here is simulated and labelled as such. No Tesla data, no real parts, no certification claimed. The point is the method — and whether the conclusions hold up.</p>
+        <div class="chip-row">
+          <span class="chip">MySQL 8.0</span><span class="chip">Python</span><span class="chip">Minitab / JMP walkthrough</span><span class="chip">SPC · MSA · PFMEA · 8D · DOE · CAPA</span><span class="chip">ISO 9001:2015</span>
+        </div>
+      </div>
+
+      <div class="spec-card" aria-label="The part at the centre of the study">
+        <h3>The part</h3>
+        <p>One bore diameter, studied eight different ways.</p>
+        <div class="spec-visual">
+          <svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Bore cross-section, 50 millimetre nominal diameter">
+            <circle cx="105" cy="68" r="48" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+            <circle cx="105" cy="68" r="34" fill="none" stroke="var(--line2)" stroke-width="1" stroke-dasharray="4 4"/>
+            <line x1="57" y1="68" x2="153" y2="68" stroke="var(--ink)" stroke-width="1"/>
+            <circle cx="105" cy="68" r="3" fill="var(--ink)"/>
+            <text x="105" y="135" text-anchor="middle" font-family="Libre Franklin, sans-serif" font-size="13" fill="var(--ink)" font-weight="600">⌀ 50.000 mm</text>
+          </svg>
+        </div>
+        <div class="spec-rows">
+          <div><b>49.950</b><span>Lower spec · mm</span></div>
+          <div><b>50.000</b><span>Nominal · mm</span></div>
+          <div><b>50.050</b><span>Upper spec · mm</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats" aria-label="Portfolio at a glance">
+    <div class="stat"><b>8</b><span>Connected projects in one repository</span></div>
+    <div class="stat"><b>815+</b><span>Simulated measurements &amp; inspections analysed</span></div>
+    <div class="stat"><b>90</b><span>Simulated nonconformances tracked in CAPA</span></div>
+    <div class="stat"><b>17</b><span>ISO 9001:2015 clauses covered in the audit tracker</span></div>
+  </div>
+
+  <!-- STORY / DMAIC -->
+  <section id="story">
+    <div class="sec-head">
+      <div class="eyebrow">The spine</div>
+      <h2>One story, told in DMAIC order</h2>
+      <p>These aren’t eight separate exercises. Each project answers the question the one before it raises — and the DMAIC wrap-up (in Project 6) maps Projects 1–6 as a single Define → Control story. It’s a portfolio write-up, not a Green Belt credential.</p>
+    </div>
+    <div class="dmaic">
+      <div><b>DEFINE</b><h4>The problem</h4><p>A bore that has to hold ±0.050&nbsp;mm — and a measurement you have to trust first.</p></div>
+      <div><b>MEASURE</b><h4>Project 1</h4><p>Gage R&amp;R: is the gauge itself eating the tolerance?</p></div>
+      <div><b>ANALYZE</b><h4>Projects 2 &amp; 5</h4><p>SPC, capability, hypothesis tests and DOE find what actually moved.</p></div>
+      <div><b>IMPROVE</b><h4>Projects 3 &amp; 5</h4><p>PFMEA priorities and the DOE best settings: error 0.0132 → 0.001&nbsp;mm.</p></div>
+      <div><b>CONTROL</b><h4>Projects 6–8</h4><p>CAPA, a live data pipeline, and audits — the system that keeps it there.</p></div>
+    </div>
+  </section>
+
+  <!-- CHART -->
+  <section aria-label="Control chart">
+    <div class="chart-card">
+      <h3>The moment the process moved — Project 2</h3>
+      <p>25 subgroups of 5. The numbers said “capable” (Cpk 1.63). The chart said “not stable.” Subgroup 19 broke Nelson Rule 1 at 50.0131&nbsp;mm — and that one signal drives Projects 4, 6, 7 and 8.</p>
+      <svg viewBox="0 0 720 240" width="100%" role="img" aria-label="Schematic X-bar control chart showing subgroups 18 to 20 shifting upward, with subgroup 19 above the upper control limit" style="display:block">
+        <line x1="52" y1="30" x2="700" y2="30" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <line x1="52" y1="115" x2="700" y2="115" stroke="var(--accent)" stroke-width="1.5"/>
+        <line x1="52" y1="200" x2="700" y2="200" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <text x="8" y="34" font-size="11" font-family="Libre Franklin, sans-serif" fill="var(--red)">UCL</text>
+        <text x="14" y="119" font-size="11" font-family="Libre Franklin, sans-serif" fill="var(--accent)">CL</text>
+        <text x="8" y="204" font-size="11" font-family="Libre Franklin, sans-serif" fill="var(--red)">LCL</text>
+        <polyline fill="none" stroke="var(--ink)" stroke-width="2" points="70,118 95,108 120,122 145,112 170,120 195,106 220,116 245,110 270,124 295,114 320,108 345,118 370,112 395,120 420,110 445,116 470,108 495,72 520,26 545,62 570,112 595,118 620,110 645,120 670,114"/>
+        <g fill="var(--card)" stroke="var(--ink)" stroke-width="2">
+          <circle cx="70" cy="118" r="4"/><circle cx="195" cy="106" r="4"/><circle cx="320" cy="108" r="4"/><circle cx="445" cy="116" r="4"/><circle cx="495" cy="72" r="4"/><circle cx="545" cy="62" r="4"/><circle cx="670" cy="114" r="4"/>
+        </g>
+        <circle cx="520" cy="26" r="7" fill="var(--red)"/>
+        <text x="520" y="14" text-anchor="middle" font-size="12" font-weight="700" font-family="Libre Franklin, sans-serif" fill="var(--red)">19 · 50.0131</text>
+        <text x="495" y="238" text-anchor="middle" font-size="11" font-family="Libre Franklin, sans-serif" fill="var(--muted)">18</text>
+        <text x="520" y="238" text-anchor="middle" font-size="11" font-weight="700" font-family="Libre Franklin, sans-serif" fill="var(--red)">19</text>
+        <text x="545" y="238" text-anchor="middle" font-size="11" font-family="Libre Franklin, sans-serif" fill="var(--muted)">20</text>
+        <text x="70" y="238" font-size="11" font-family="Libre Franklin, sans-serif" fill="var(--muted)">Subgroup →</text>
+      </svg>
+      <div class="legend"><span>— Centre line</span><span>- - Control limits</span><span style="color:var(--red)">● Rule 1 break</span><span>Schematic rendering of the Project 2 result</span></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-head">
+      <div class="eyebrow">The eight projects</div>
+      <h2>Each one answers one question</h2>
+      <p>Plain English first, numbers second. Full data, SQL, Python and write-ups for every project are in the repository — each card links straight to its folder.</p>
+    </div>
+
+    <div class="chapters">
+
+      <article class="chapter"><div class="chapter-in">
+        <div class="num">01</div>
+        <div class="main">
+          <span class="verdict v-warn">Marginal — not good, not broken</span>
+          <h3>Gage R&amp;R / Measurement System Analysis</h3>
+          <p class="q">“Can we trust the measurement at all?”</p>
+          <p>10 parts × 3 operators × 3 trials = <strong>90 measurements</strong>. The gauge system took up almost a quarter of the tolerance. Crucially, <strong>repeatability (19.81%) was worse than reproducibility (13.24%)</strong> — the same operator measuring the same part didn’t agree with themselves. That points at the gauge and the setup, not the people. Everything after this project depends on that finding.</p>
+        </div>
+        <aside class="side"><h5>Key numbers</h5>
+          <div class="metric"><b>23.83% / 24.91%</b><span>Gage R&amp;R — % study variation / % tolerance</span></div>
+          <div class="bar amber"><i style="width:25%"></i></div><div class="bar-label"><span>0%</span><span>10% good · 30% fail</span></div>
+          <div class="metric" style="margin-top:12px"><b>ndc = 5</b><span>Distinct categories the gauge can tell apart</span></div>
+          <a class="repo-link" href="https://github.com/DannyKomjathy/quality-systems-gage-rr-msa" target="_blank" rel="noopener">Repository root →</a>
+        </aside>
+      </div></article>
+
+      <article class="chapter"><div class="chapter-in">
+        <div class="num">02</div>
+        <div class="main">
+          <span class="verdict v-bad">Capable on numbers · Not stable</span>
+          <h3>SPC &amp; Process Capability</h3>
+          <p class="q">“Is the process actually good enough — and staying that way?”</p>
+          <p>25 subgroups × 5 = <strong>125 measurements</strong>. Capability looked strong, but <strong>subgroup 19 broke Nelson Rule 1</strong> and subgroups 18–20 shifted up about +0.012&nbsp;mm. Lesson this project is built around: <strong>a capable Cpk means nothing if the process isn’t stable first.</strong> Recalculated on stable subgroups only, Cpk falls to 1.52.</p>
+        </div>
+        <aside class="side"><h5>Key numbers</h5>
+          <div class="metric"><b>Cp 1.70 · Cpk 1.63</b><span>Short-term capability, all subgroups</span></div>
+          <div class="metric"><b>Pp 1.53 · Ppk 1.46</b><span>Long-term performance</span></div>
+          <div class="metric"><b>Cpk 1.52</b><span>Stable subgroups only — the honest number</span></div>
+          <a class="repo-link" href="https://github.com/DannyKomjathy/quality-systems-gage-rr-msa/tree/main/spc-capability" target="_blank" rel="noopener">spc-capability/ →</a>
+        </aside>
+      </div></article>
+
+      <article class="chapter"><div class="chapter-in">
+        <div class="num">03</div>
+        <div class="main">
+          <span class="verdict v-info">Prevention, ranked by risk</span>
+          <h3>PFMEA &amp; Control Plan</h3>
+          <p class="q">“What could go wrong — before it does?”</p>
+          <p><strong>14 failure modes</strong> for measuring this bore, scored on severity, occurrence and detection. The ranking matched Project 1’s data: poor repeatability first, then the human failure of <strong>ignoring an SPC signal</strong>, then a part not seated properly. Finished with a <strong>6-row control plan</strong> for catching those failures in real time.</p>
+        </div>
+        <aside class="side"><h5>Top risks (RPN)</h5>
+          <div class="metric"><b>270 — F09</b><span>Poor repeatability</span></div>
+          <div class="bar red"><i style="width:90%"></i></div>
+          <div class="metric" style="margin-top:10px"><b>216 — F14</b><span>SPC signal ignored</span></div>
+          <div class="bar amber"><i style="width:72%"></i></div>
+          <div class="metric" style="margin-top:10px"><b>192 — F03</b><span>Part not seated</span></div>
+          <a class="repo-link" href="https://github.com/DannyKomjathy/quality-systems-gage-rr-msa/tree/main/pfmea" target="_blank" rel="noopener">pfmea/ →</a>
+        </aside>
+      </div></article>
+
+      <article class="chapter"><div class="chapter-in">
+        <div class="num">04</div>
+        <div class="main">
+          <span class="verdict v-info">Walkthrough — labelled as such</span>
+          <h3>8D Problem Solving</h3>
+          <p class="q">“When it did shift, how do you work it properly?”</p>
+          <p>A full D1–D8 walkthrough on the subgroups 18–20 shift from Project 2 (observed <strong>+0.0109&nbsp;mm</strong>). This is <strong>not presented as a real investigation</strong> — the shift was built into the simulated data, and D6 verification is a plan, not a result. The value is the discipline: containment, root cause, and a clear line for <strong>when an 8D is warranted vs. when a smaller correction is enough</strong>.</p>
+        </div>
+        <aside class="side"><h5>Case facts</h5>
+          <div class="metric"><b>50.0131 mm</b><span>Subgroup 19 mean — Rule 1 break</span></div>
+          <div class="metric"><b>+0.0109 mm</b><span>Observed shift (vs. +0.012 inserted)</span></div>
+          <div class="metric"><b>D1–D8</b><span>All eight disciplines documented</span></div>
+          <a class="repo-link" href="https://github.com/DannyKomjathy/quality-systems-gage-rr-msa/tree/main/eight-d" target="_blank" rel="noopener">eight-d/ →</a>
+        </aside>
+      </div></article>
+
+      <article class="chapter"><div class="chapter-in">
+        <div class="num">05</div>
+        <div class="main">
+          <span class="verdict v-good">It wasn’t the operator</span>
+          <h3>Hypothesis Tests &amp; DOE</h3>
+          <p class="q">“What actually moves the error — tested, not assumed?”</p>
+          <p>ANOVA found <strong>no operator difference</strong> (p = 0.775), confirming Project 1. The shift was real (Welch’s t, p = 0.00009, d = 1.09) and was a <strong>step, not a drift</strong> (regression vs. time R² = 0.005). A 2³ DOE then ranked the levers: <strong>gauge condition first, fixturing second, probe path third</strong> — and was honest about its limit: the assumed A×C interaction wasn’t detected (p = 0.121), a power limit, not proof it isn’t there.</p>
+        </div>
+        <aside class="side"><h5>DOE effects on error</h5>
+          <div class="metric"><b>−0.00478 mm</b><span>Gauge condition</span></div><div class="bar"><i style="width:100%"></i></div>
+          <div class="metric" style="margin-top:10px"><b>−0.00428 mm</b><span>Fixturing</span></div><div class="bar"><i style="width:90%"></i></div>
+          <div class="metric" style="margin-top:10px"><b>−0.00295 mm</b><span>Probe path</span></div><div class="bar"><i style="width:62%"></i></div>
+          <div class="metric" style="margin-top:12px"><b>0.001 vs 0.0132 mm</b><span>Best setup vs. worst setup</span></div>
+          <a class="repo-link" href="https://github.com/DannyKomjathy/quality-systems-gage-rr-msa/tree/main/hypothesis-doe" target="_blank" rel="noopener">hypothesis-doe/ →</a>
+        </aside>
+      </div></article>
+
+      <article class="chapter"><div class="chapter-in">
+        <div class="num">06</div>
+        <div class="main">
+          <span class="verdict v-warn">21 open &amp; overdue — that’s the finding</span>
+          <h3>CAPA / Nonconformance System + DMAIC</h3>
+          <p class="q">“How do you handle it when parts fail — as a system?”</p>
+          <p>A MySQL nonconformance system with <strong>90 simulated NCRs</strong>: Pareto, aging, dispositions, and 8D linkage (21 NCRs linked, median close time 14 days). The Pareto tells the same story as the PFMEA — the top three failure modes are <strong>47.8% of all NCRs</strong>. Includes the <strong>DMAIC wrap-up</strong> mapping Projects 1–6 into one story.</p>
+        </div>
+        <aside class="side"><h5>Key numbers</h5>
+          <div class="metric"><b>46 closed · 44 open</b><span>Of 90 NCRs — 21 open and overdue</span></div>
+          <div class="metric"><b>F14 · 16 &nbsp; F03 · 15 &nbsp; F09 · 12</b><span>Top NCR causes — same top 3 as the PFMEA</span></div>
+          <a class="repo-link" href="https://github.com/DannyKomjathy/quality-systems-gage-rr-msa/tree/main/capa" target="_blank" rel="noopener">capa/ →</a><br>
+          <a class="repo-link" href="https://github.com/DannyKomjathy/quality-systems-gage-rr-msa/tree/main/dmaic" target="_blank" rel="noopener">dmaic/ →</a>
+        </aside>
+      </div></article>
+
+      <article class="chapter"><div class="chapter-in">
+        <div class="num">07</div>
+        <div class="main">
+          <span class="verdict v-info">Analysis, as a running system</span>
+          <h3>MES / Quality Data Pipeline</h3>
+          <p class="q">“How does the data flow, live, from the line?”</p>
+          <p><strong>600 simulated inspections</strong> flowing into MySQL with traceability by serial, station and operator. A +0.012&nbsp;mm shift inserted at inspection 421 was caught by Rule 1 at subgroup 89 (observed +0.0111&nbsp;mm). Stated plainly in the project: <strong>Rule 1 is slow here</strong> — the shift is only ~1.3σ of a subgroup mean against wide limits. Dashboard is a Tableau / Power BI specification; no workbook is claimed.</p>
+        </div>
+        <aside class="side"><h5>Key numbers</h5>
+          <div class="metric"><b>592 pass · 8 fail</b><span>Of 600 inspections</span></div>
+          <div class="metric"><b>Subgroup 89</b><span>First Rule 1 break after the shift (then 97, 109)</span></div>
+          <div class="metric"><b>+0.0111 mm</b><span>Observed shift in the pipeline data</span></div>
+          <a class="repo-link" href="https://github.com/DannyKomjathy/quality-systems-gage-rr-msa/tree/main/mes-pipeline" target="_blank" rel="noopener">mes-pipeline/ →</a>
+        </aside>
+      </div></article>
+
+      <article class="chapter"><div class="chapter-in">
+        <div class="num">08</div>
+        <div class="main">
+          <span class="verdict v-good">0 majors open</span>
+          <h3>Internal Audit / ISO 9001 Tracker</h3>
+          <p class="q">“How do you check the system itself?”</p>
+          <p>An audit programme model: <strong>18 checklist items across 17 ISO 9001:2015 clauses</strong>, with findings linked to corrective actions and due dates. The one overdue item closes the loop on the whole portfolio — clause 9.1, a <strong>missing reaction-plan entry for the subgroup 19 Rule 1 break</strong>, the PFMEA’s RPN 216 failure. No certification is claimed; this models an audit programme, it doesn’t audit a real one.</p>
+        </div>
+        <aside class="side"><h5>Findings</h5>
+          <div class="metric"><b>2 major · 8 minor · 5 obs.</b><span>15 simulated findings</span></div>
+          <div class="metric"><b>9 verified closed</b><span>1 closed pending verification · 5 open · 1 overdue</span></div>
+          <div class="metric"><b>Both majors closed</b><span>Verified — 0 majors open</span></div>
+          <a class="repo-link" href="https://github.com/DannyKomjathy/quality-systems-gage-rr-msa/tree/main/audit-tracker" target="_blank" rel="noopener">audit-tracker/ →</a>
+        </aside>
+      </div></article>
+
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section>
+    <div class="sec-head">
+      <div class="eyebrow">How it was built</div>
+      <h2>Methods &amp; tools</h2>
+    </div>
+    <div class="tools">
+      <div class="tool"><span class="mono">Data</span><h4>MySQL 8.0 + Python</h4><p>Schemas for the measurement studies, the NCR / CAPA system, the MES inspection feed and the audit tracker — with the queries that produce every number on this page.</p></div>
+      <div class="tool"><span class="mono">Statistics</span><h4>Minitab / JMP walkthrough</h4><p>Gage R&amp;R, capability, ANOVA, t-tests, regression and a 2³ factorial DOE — each with the assumption checks and the limits stated, not just the headline result.</p></div>
+      <div class="tool"><span class="mono">System</span><h4>Core quality tools</h4><p>MSA, SPC, PFMEA, control plans, 8D, CAPA, DMAIC and ISO 9001:2015 internal auditing — used in the order a real quality system uses them.</p></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head">
+      <div class="eyebrow">About</div>
+      <h2>Where this fits</h2>
+    </div>
+    <div class="about">
+      <div class="panel">
+        <h3>Danny Komjathy</h3>
+        <p><strong>Quality Inspector, Semi Powertrain — Tesla Gigafactory Nevada (Sparks, NV)</strong>, in the Manufacturing Development Program. Day to day, that’s inspection and measurement on the floor — which is exactly where this portfolio starts: with whether the measurement can be trusted.</p>
+        <p>My direction is <strong>Quality Systems Engineering</strong> — nonconformance and corrective action, audits, control plans, and the data behind them. Analysis, standards and system design are where I’m strongest, and this portfolio is built to prove that side: eight projects, one part, every claim traceable to data and code in the repository.</p>
+        <p>B.S. Business Administration, Northern Kentucky University (Accounting concentration). Currently in Tesla’s Manufacturing Development Program coursework covering material handling, storage systems and ASRS.</p>
+        <div class="cta-row"><a class="cta cta-primary" href="https://github.com/DannyKomjathy" target="_blank" rel="noopener">github.com/DannyKomjathy →</a></div>
+      </div>
+      <div class="panel">
+        <h3>Credentials &amp; background</h3>
+        <ul class="cred">
+          <li><b>Google Project Management Certificate</b><span>Feb 2026 · 7 courses, incl. capstone</span></li>
+          <li><b>SACA C-101 — Industry 4.0</b><span>Nov 2026</span></li>
+          <li><b>NC3 — Fundamentals of Industry 4.0</b><span>Oct 2026</span></li>
+          <li><b>The Behemoth Report — team project</b><span>Spring 2023 · Charter, RACI, schedule, risk register &amp; quality plan (academic, hypothetical figures)</span></li>
+          <li><b>B.S. Business Administration, NKU</b><span>Accounting concentration</span></li>
+        </ul>
+        <p style="margin-top:12px;font-size:13.5px">The Behemoth report and the Google certificate support the project-management side of this work. They’re listed as background, not as quality projects — the eight chapters above are the portfolio.</p>
+      </div>
+    </div>
+  </section>
+  </div><!-- /view-main -->
+
+  <!-- VISUALS VIEW -->
+  <section id="view-visuals" hidden aria-label="Visuals — one chart per project">
+    <div class="viz-grid">
+
+      <article class="viz-card">
+        <span class="viz-tag">Project 1 · Gage R&amp;R</span>
+        <p class="viz-objective"><b>Objective</b> Break down measurement variation into repeatability, reproducibility and the combined total, set against the 10% acceptable and 30% unacceptable marks.</p>
+        <svg viewBox="0 0 640 196" width="100%" role="img" aria-label="Bar chart of Gage R and R study variation: repeatability 19.81 percent, reproducibility 13.24 percent, combined Gage R and R 23.83 percent, sitting between the 10 percent acceptable and 30 percent unacceptable marks" style="display:block">
+          <line x1="281" y1="12" x2="281" y2="166" stroke="var(--green)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <line x1="544" y1="12" x2="544" y2="166" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="281" y="186" text-anchor="middle" font-size="11" font-family="Libre Franklin, sans-serif" fill="var(--green)">10% · OK</text>
+          <text x="544" y="186" text-anchor="middle" font-size="11" font-family="Libre Franklin, sans-serif" fill="var(--red)">30% · FAIL</text>
+          <text x="140" y="52" text-anchor="end" font-size="13" fill="var(--ink)">Repeatability</text>
+          <rect x="150" y="34" width="260" height="24" rx="1" fill="var(--amber)"/>
+          <text x="418" y="52" font-size="13" font-weight="700" font-family="Libre Franklin, sans-serif" fill="var(--ink)">19.81%</text>
+          <text x="140" y="102" text-anchor="end" font-size="13" fill="var(--ink)">Reproducibility</text>
+          <rect x="150" y="84" width="174" height="24" rx="1" fill="var(--accent)"/>
+          <text x="332" y="102" font-size="13" font-weight="700" font-family="Libre Franklin, sans-serif" fill="var(--ink)">13.24%</text>
+          <text x="140" y="152" text-anchor="end" font-size="13" fill="var(--ink)">Gage R&amp;R total</text>
+          <rect x="150" y="134" width="313" height="24" rx="1" fill="var(--ink)"/>
+          <text x="471" y="152" font-size="13" font-weight="700" font-family="Libre Franklin, sans-serif" fill="var(--ink)">23.83%</text>
+        </svg>
+        <p class="cap">90 measurements · 10 parts × 3 operators × 3 trials. Verdict: marginal — between the 10% and 30% marks. <a href="https://github.com/DannyKomjathy/quality-systems-gage-rr-msa" target="_blank" rel="noopener">Repository root →</a></p>
+      </article>
+
+      <article class="viz-card">
+        <span class="viz-tag">Project 2 · SPC &amp; Capability</span>
+        <p class="viz-objective"><b>Objective</b> Show how the 125 measurements sit inside the spec limits — whether the spread of the process itself fits the tolerance.</p>
+        <svg viewBox="0 0 640 232" width="100%" role="img" aria-label="Histogram of the 125 bore measurements sitting well inside the lower and upper spec limits, mean near 50.001 millimetres, Cp 1.70 and Cpk 1.63" style="display:block">
+          <text x="610" y="24" text-anchor="end" font-size="13" font-weight="700" font-family="Libre Franklin, sans-serif" fill="var(--ink)">Cp 1.70 · Cpk 1.63</text>
+          <g fill="var(--accent)" opacity="0.85">
+            <rect x="216" y="172" width="20" height="18"/><rect x="238" y="148" width="20" height="42"/><rect x="260" y="112" width="20" height="78"/><rect x="282" y="70" width="20" height="120"/><rect x="304" y="38" width="20" height="152"/><rect x="326" y="22" width="20" height="168"/><rect x="348" y="32" width="20" height="158"/><rect x="370" y="62" width="20" height="128"/><rect x="392" y="102" width="20" height="88"/><rect x="414" y="140" width="20" height="50"/><rect x="436" y="166" width="20" height="24"/>
+          </g>
+          <line x1="60" y1="190" x2="610" y2="190" stroke="var(--line2)" stroke-width="1.5"/>
+          <line x1="139" y1="20" x2="139" y2="190" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <line x1="531" y1="20" x2="531" y2="190" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <line x1="341" y1="16" x2="341" y2="190" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 4"/>
+          <text x="341" y="12" text-anchor="middle" font-size="11" font-family="Libre Franklin, sans-serif" fill="var(--ink)">mean ≈ 50.001</text>
+          <text x="139" y="208" text-anchor="middle" font-size="11" font-family="Libre Franklin, sans-serif" fill="var(--red)">LSL 49.950</text>
+          <text x="531" y="208" text-anchor="middle" font-size="11" font-family="Libre Franklin, sans-serif" fill="var(--red)">USL 50.050</text>
+          <text x="335" y="228" text-anchor="middle" font-size="11" font-family="Libre Franklin, sans-serif" fill="var(--muted)">Bore diameter (mm) · schematic rendering of the Project 2 distribution</text>
+        </svg>
+        <p class="cap">Capable on numbers — but not stable: subgroup 19 broke Rule 1, and stable-only Cpk is 1.52. <a href="https://github.com/DannyKomjathy/quality-systems-gage-rr-msa/tree/main/spc-capability" target="_blank" rel="noopener">spc-capability/ →</a></p>
+      </article>
+
+      <article class="viz-card">
+        <span class="viz-tag">Project 3 · PFMEA</span>
+        <p class="viz-objective"><b>Objective</b> Rank the three highest-risk failure modes out of 14 by risk priority number, so prevention starts with the highest risk.</p>
+        <svg viewBox="0 0 640 160" width="100%" role="img" aria-label="Bar chart of the top three PFMEA risk priority numbers: F09 poor repeatability 270, F14 SPC signal ignored 216, F03 part not seated 192" style="display:block">
+          <text x="0" y="18" font-size="13" fill="var(--ink)">F09 — Poor repeatability</text>
+          <rect x="0" y="24" width="549" height="20" rx="1" fill="var(--red)"/>
+          <text x="557" y="39" font-size="13" font-weight="700" font-family="Libre Franklin, sans-serif" fill="var(--ink)">270</text>
+          <text x="0" y="72" font-size="13" fill="var(--ink)">F14 — SPC signal ignored</text>
+          <rect x="0" y="78" width="439" height="20" rx="1" fill="var(--amber)"/>
+          <text x="447" y="93" font-size="13" font-weight="700" font-family="Libre Franklin, sans-serif" fill="var(--ink)">216</text>
+          <text x="0" y="126" font-size="13" fill="var(--ink)">F03 — Part not seated</text>
+          <rect x="0" y="132" width="390" height="20" rx="1" fill="var(--accent)"/>
+          <text x="398" y="147" font-size="13" font-weight="700" font-family="Libre Franklin, sans-serif" fill="var(--ink)">192</text>
+        </svg>
+        <p class="cap">Severity × occurrence × detection, scored for all 14 modes, with a 6-row control plan for the top risks. <a href="https://github.com/DannyKomjathy/quality-systems-gage-rr-msa/tree/main/pfmea" target="_blank" rel="noopener">pfmea/ →</a></p>
+      </article>
+
+      <article class="viz-card">
+        <span class="viz-tag">Project 5 · DOE</span>
+        <p class="viz-objective"><b>Objective</b> Show how much each of the three tested factors changed measurement error in the 2³ factorial experiment, at its better setting.</p>
+        <svg viewBox="0 0 640 190" width="100%" role="img" aria-label="Tornado chart of DOE effects on measurement error: gauge condition minus 0.00478 millimetres, fixturing minus 0.00428, probe path minus 0.00295" style="display:block">
+          <line x1="430" y1="8" x2="430" y2="158" stroke="var(--line2)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="67" y="24" font-size="13" fill="var(--ink)">Gauge condition</text>
+          <rect x="67" y="30" width="363" height="22" rx="1" fill="var(--accent)"/>
+          <text x="440" y="46" font-size="13" font-weight="700" font-family="Libre Franklin, sans-serif" fill="var(--ink)">−0.00478 mm</text>
+          <text x="105" y="74" font-size="13" fill="var(--ink)">Fixturing</text>
+          <rect x="105" y="80" width="325" height="22" rx="1" fill="var(--accent)" opacity="0.8"/>
+          <text x="440" y="96" font-size="13" font-weight="700" font-family="Libre Franklin, sans-serif" fill="var(--ink)">−0.00428 mm</text>
+          <text x="206" y="124" font-size="13" fill="var(--ink)">Probe path</text>
+          <rect x="206" y="130" width="224" height="22" rx="1" fill="var(--accent)" opacity="0.6"/>
+          <text x="440" y="146" font-size="13" font-weight="700" font-family="Libre Franklin, sans-serif" fill="var(--ink)">−0.00295 mm</text>
+          <text x="58" y="178" font-size="11" font-family="Libre Franklin, sans-serif" fill="var(--muted)">−0.005</text>
+          <text x="430" y="178" text-anchor="middle" font-size="11" font-family="Libre Franklin, sans-serif" fill="var(--muted)">0</text>
+          <text x="520" y="178" font-size="11" font-family="Libre Franklin, sans-serif" fill="var(--muted)">error change (mm)</text>
+        </svg>
+        <p class="cap">Best setup together: 0.001&nbsp;mm error vs. 0.0132&nbsp;mm at the worst. The assumed gauge × probe interaction wasn’t detected (p = 0.121) — a power limit, stated in the project. <a href="https://github.com/DannyKomjathy/quality-systems-gage-rr-msa/tree/main/hypothesis-doe" target="_blank" rel="noopener">hypothesis-doe/ →</a></p>
+      </article>
+
+      <article class="viz-card">
+        <span class="viz-tag">Project 6 · CAPA</span>
+        <p class="viz-objective"><b>Objective</b> Show which failure modes account for the most of the 90 nonconformances, and how much of the total the top three add up to.</p>
+        <svg viewBox="0 0 640 244" width="100%" role="img" aria-label="Pareto chart of 90 nonconformance reports: F14 SPC signal ignored 16, F03 part not seated 15, F09 poor repeatability 12, all other modes 47 combined; the top three are 47.8 percent of the total" style="display:block">
+          <line x1="60" y1="40" x2="600" y2="40" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 4"/>
+          <line x1="60" y1="115" x2="600" y2="115" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 4"/>
+          <text x="606" y="44" font-size="10" font-family="Libre Franklin, sans-serif" fill="var(--muted)">100%</text>
+          <text x="606" y="119" font-size="10" font-family="Libre Franklin, sans-serif" fill="var(--muted)">50%</text>
+          <rect x="90" y="139" width="80" height="51" fill="var(--accent)"/>
+          <rect x="220" y="142" width="80" height="48" fill="var(--accent)" opacity="0.85"/>
+          <rect x="350" y="152" width="80" height="38" fill="var(--accent)" opacity="0.7"/>
+          <rect x="480" y="40" width="80" height="150" fill="var(--line2)"/>
+          <text x="130" y="131" text-anchor="middle" font-size="13" font-weight="700" font-family="Libre Franklin, sans-serif" fill="var(--ink)">16</text>
+          <text x="260" y="134" text-anchor="middle" font-size="13" font-weight="700" font-family="Libre Franklin, sans-serif" fill="var(--ink)">15</text>
+          <text x="390" y="144" text-anchor="middle" font-size="13" font-weight="700" font-family="Libre Franklin, sans-serif" fill="var(--ink)">12</text>
+          <text x="520" y="32" text-anchor="middle" font-size="13" font-weight="700" font-family="Libre Franklin, sans-serif" fill="var(--ink)">47</text>
+          <polyline fill="none" stroke="var(--amber)" stroke-width="2" points="130,163 260,138 390,118 520,40"/>
+          <g fill="var(--amber)"><circle cx="130" cy="163" r="4"/><circle cx="260" cy="138" r="4"/><circle cx="390" cy="118" r="4"/><circle cx="520" cy="40" r="4"/></g>
+          <text x="300" y="98" text-anchor="middle" font-size="12" font-weight="700" font-family="Libre Franklin, sans-serif" fill="var(--amber)">Top 3 = 47.8% of all NCRs</text>
+          <line x1="60" y1="190" x2="600" y2="190" stroke="var(--line2)" stroke-width="1.5"/>
+          <text x="130" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">F14</text>
+          <text x="130" y="223" text-anchor="middle" font-size="10" fill="var(--muted)">signal ignored</text>
+          <text x="260" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">F03</text>
+          <text x="260" y="223" text-anchor="middle" font-size="10" fill="var(--muted)">part not seated</text>
+          <text x="390" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">F09</text>
+          <text x="390" y="223" text-anchor="middle" font-size="10" fill="var(--muted)">repeatability</text>
+          <text x="520" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Other</text>
+          <text x="520" y="223" text-anchor="middle" font-size="10" fill="var(--muted)">11 modes combined</text>
+        </svg>
+        <p class="cap">21 of the 90 NCRs linked to an 8D · median time to close 14 days · 21 open and overdue. <a href="https://github.com/DannyKomjathy/quality-systems-gage-rr-msa/tree/main/capa" target="_blank" rel="noopener">capa/ →</a></p>
+      </article>
+
+      <article class="viz-card">
+        <span class="viz-tag">Project 7 · MES Pipeline</span>
+        <p class="viz-objective"><b>Objective</b> Show the subgroup means across 600 inspections, and where the +0.012&nbsp;mm shift inserted at inspection 421 first broke a control limit.</p>
+        <svg viewBox="0 0 640 236" width="100%" role="img" aria-label="Run chart of subgroup means from 600 simulated inspections: stable until a shift inserted at inspection 421, then Rule 1 breaks above the upper control limit at subgroups 89, 97 and 109" style="display:block">
+          <line x1="50" y1="42" x2="615" y2="42" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <line x1="50" y1="196" x2="615" y2="196" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text x="8" y="46" font-size="11" font-family="Libre Franklin, sans-serif" fill="var(--red)">UCL</text>
+          <text x="8" y="200" font-size="11" font-family="Libre Franklin, sans-serif" fill="var(--red)">LCL</text>
+          <line x1="50" y1="140" x2="449" y2="140" stroke="var(--accent)" stroke-width="1.5"/>
+          <line x1="449" y1="94" x2="615" y2="94" stroke="var(--accent)" stroke-width="1.5"/>
+          <line x1="449" y1="24" x2="449" y2="200" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <polyline fill="none" stroke="var(--ink)" stroke-width="2" points="60,138 85,128 110,146 135,134 160,142 185,130 210,148 235,136 260,144 285,132 310,140 335,150 360,134 385,142 410,136 435,128 449,110 462,96 470,36 478,90 495,100 508,38 520,94 540,88 565,34 585,96 605,90"/>
+          <circle cx="470" cy="36" r="6" fill="var(--red)"/>
+          <circle cx="508" cy="38" r="6" fill="var(--red)"/>
+          <circle cx="565" cy="34" r="6" fill="var(--red)"/>
+          <text x="470" y="20" text-anchor="middle" font-size="11" font-weight="700" font-family="Libre Franklin, sans-serif" fill="var(--red)">89 · first Rule 1 break</text>
+          <text x="449" y="222" text-anchor="middle" font-size="11" font-family="Libre Franklin, sans-serif" fill="var(--amber)">shift inserted · inspection 421</text>
+          <text x="60" y="222" font-size="11" font-family="Libre Franklin, sans-serif" fill="var(--muted)">Subgroup →</text>
+        </svg>
+        <p class="cap">592 pass · 8 fail. Stated plainly in the project: Rule 1 is slow here — the shift is only ~1.3σ of a subgroup mean. Schematic rendering. <a href="https://github.com/DannyKomjathy/quality-systems-gage-rr-msa/tree/main/mes-pipeline" target="_blank" rel="noopener">mes-pipeline/ →</a></p>
+      </article>
+
+      <article class="viz-card">
+        <span class="viz-tag">Project 8 · Audit Tracker</span>
+        <p class="viz-objective"><b>Objective</b> Show the 15 audit findings split two ways — by severity, and by how many are closed, pending, or still open.</p>
+        <svg viewBox="0 0 640 196" width="100%" role="img" aria-label="Stacked bars of audit findings: by severity, 2 major, 8 minor, 5 observations; by status, 9 verified closed, 1 closed pending verification, 5 open" style="display:block">
+          <text x="140" y="49" text-anchor="end" font-size="13" fill="var(--ink)">Severity</text>
+          <rect x="150" y="32" width="61" height="26" fill="var(--red)"/>
+          <rect x="211" y="32" width="245" height="26" fill="var(--amber)"/>
+          <rect x="456" y="32" width="153" height="26" fill="var(--accent)"/>
+          <text x="180" y="50" text-anchor="middle" font-size="13" font-weight="700" font-family="Libre Franklin, sans-serif" fill="#ffffff">2</text>
+          <text x="333" y="50" text-anchor="middle" font-size="13" font-weight="700" font-family="Libre Franklin, sans-serif" fill="#162026">8</text>
+          <text x="532" y="50" text-anchor="middle" font-size="13" font-weight="700" font-family="Libre Franklin, sans-serif" fill="#ffffff">5</text>
+          <text x="140" y="119" text-anchor="end" font-size="13" fill="var(--ink)">Status</text>
+          <rect x="150" y="102" width="276" height="26" fill="var(--green)"/>
+          <rect x="426" y="102" width="31" height="26" fill="var(--accent)"/>
+          <rect x="457" y="102" width="153" height="26" fill="var(--amber)"/>
+          <text x="288" y="120" text-anchor="middle" font-size="13" font-weight="700" font-family="Libre Franklin, sans-serif" fill="#ffffff">9</text>
+          <text x="441" y="120" text-anchor="middle" font-size="11" font-weight="700" font-family="Libre Franklin, sans-serif" fill="#ffffff">1</text>
+          <text x="533" y="120" text-anchor="middle" font-size="13" font-weight="700" font-family="Libre Franklin, sans-serif" fill="#162026">5</text>
+          <circle cx="155" cy="152" r="5" fill="var(--red)"/><text x="166" y="157" font-size="12" fill="var(--muted)">Major</text>
+          <circle cx="235" cy="152" r="5" fill="var(--amber)"/><text x="246" y="157" font-size="12" fill="var(--muted)">Minor</text>
+          <circle cx="315" cy="152" r="5" fill="var(--accent)"/><text x="326" y="157" font-size="12" fill="var(--muted)">Observation</text>
+          <circle cx="155" cy="176" r="5" fill="var(--green)"/><text x="166" y="181" font-size="12" fill="var(--muted)">Verified closed</text>
+          <circle cx="290" cy="176" r="5" fill="var(--accent)"/><text x="301" y="181" font-size="12" fill="var(--muted)">Pending verification</text>
+          <circle cx="455" cy="176" r="5" fill="var(--amber)"/><text x="466" y="181" font-size="12" fill="var(--muted)">Open — 1 overdue</text>
+        </svg>
+        <p class="cap">18 checklist items · 9 verified closed · 0 majors open. No certification claimed — this models an audit programme. <a href="https://github.com/DannyKomjathy/quality-systems-gage-rr-msa/tree/main/audit-tracker" target="_blank" rel="noopener">audit-tracker/ →</a></p>
+      </article>
+
+    </div>
+    <p style="margin-top:20px"><a href="#projects" data-view-link="main">← Back to the projects</a></p>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p><strong style="color:var(--ink)">Quality Systems Portfolio — Danny Komjathy.</strong> All studies use simulated data, labelled in the repository with seeds and generation notes. No Tesla data. No ISO certification, Green Belt, or audit of a real system is claimed — the DMAIC section is a portfolio write-up and the 8D is a walkthrough, and both say so in their own files.</p>
+  <p>Repository: <a href="https://github.com/DannyKomjathy/quality-systems-gage-rr-msa" target="_blank" rel="noopener">github.com/DannyKomjathy/quality-systems-gage-rr-msa</a> · Profile: <a href="https://github.com/DannyKomjathy" target="_blank" rel="noopener">github.com/DannyKomjathy</a></p>
+</div></footer>
+<script>
+(function(){
+  var mainView=document.getElementById('view-main');
+  var vizView=document.getElementById('view-visuals');
+  var links=document.querySelectorAll('[data-view-link]');
+  function show(view,anchor){
+    var isViz=(view==='visuals');
+    vizView.hidden=!isViz;
+    mainView.hidden=isViz;
+    for(var i=0;i<links.length;i++){
+      if(links[i].getAttribute('data-view-link')===view && links[i].closest('.nav')){
+        links[i].setAttribute('aria-current','page');
+      }else if(links[i].closest('.nav')){
+        links[i].removeAttribute('aria-current');
+      }
+    }
+    if(anchor){
+      var el=document.getElementById(anchor);
+      if(el){el.scrollIntoView();return;}
+    }
+    window.scrollTo(0,0);
+    document.title=isViz?'Visuals — Quality Systems Portfolio — Danny Komjathy':'Quality Systems Portfolio — Danny Komjathy';
+    try{history.replaceState(null,'',isViz?'#visuals':window.location.pathname+window.location.search);}catch(e){}
+  }
+  for(var i=0;i<links.length;i++){
+    links[i].addEventListener('click',function(e){
+      var v=this.getAttribute('data-view-link');
+      var href=this.getAttribute('href')||'';
+      var anchor=(v==='main'&&href.charAt(0)==='#')?href.slice(1):null;
+      e.preventDefault();
+      show(v,anchor);
+    });
+  }
+  if(window.location.hash==='#visuals'){show('visuals');}
+})();
+</script>
+</body>
+</html>
